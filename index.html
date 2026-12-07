@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página do Presente</title>
-<meta name="claude:search" content="Rascunho de uma página de presente para compradoras de uma plataforma de cursos de artesanato. A pessoa abre o presente com um botão, vê a confirmação de que o curso foi liberado e, mais abaixo, uma oferta opcional do plano anual com desconto. Layout de celular, letras grandes, fotos dos cursos e notas de rascunho em amarelo.">
+<meta name="description" content="Seu presente da Handify: o curso Embalagens Premium na Prática, liberado como agradecimento pela sua compra.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
@@ -34,6 +37,25 @@ img{display:block;max-width:100%}
 .note{display:block;background:#FFF6DB;border:1px dashed #d9a520;color:#5a4300;font-size:14px;line-height:1.5;border-radius:10px;padding:10px 14px;margin:14px 0}
 .note::before{content:"Nota do rascunho · ";font-weight:700}
 body.nonotes .note{display:none}
+/* página real: barra e notas só aparecem com ?demo */
+body:not(.demo) .rev,body:not(.demo) .note{display:none}
+
+/* carregando / pedir e-mail */
+.loading,.ask{display:none}
+.st-carregando .loading,.st-email .ask{display:block}
+.st-carregando .closed,.st-carregando .done,.st-carregando .gift,
+.st-email .closed,.st-email .done,.st-email .gift{display:none}
+.loading{padding:70px 0;font-size:19px;font-weight:600;color:var(--black)}
+.spin{width:46px;height:46px;border:5px solid #E3F6EA;border-top-color:#4fae70;border-radius:50%;margin:0 auto 16px;animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ask{padding-top:8px}
+.ask label{display:block;text-align:left;font-weight:700;color:var(--black);margin:0 0 8px}
+.ask input{width:100%;min-height:60px;font:inherit;font-size:19px;color:var(--black);background:#fff;border:2px solid #bdbdbd;border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.ask input:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.msg{background:#FFF6DB;border-radius:12px;padding:14px 16px;text-align:left;font-size:17px;line-height:1.5;margin:0 0 18px;color:#5a4300}
+.msg:empty{display:none}
+.btn[disabled]{opacity:.75;cursor:wait}
+.sem-oferta .offer,.sem-oferta .more{display:none!important}
 
 header{padding:18px 0 6px}
 header img{width:170px;height:56px;object-fit:cover;margin:0 auto}
@@ -145,7 +167,7 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body class="st-fechado">
+<body class="st-carregando">
 
 <div class="rev" role="region" aria-label="Controles do rascunho">
   <b>Rascunho · simular:</b>
@@ -163,9 +185,22 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
 <main>
 <section class="hero wrap" id="top">
 
+  <!-- CARREGANDO -->
+  <div class="loading" role="status"><div class="spin" aria-hidden="true"></div>Procurando o seu presente…</div>
+
+  <!-- SEM E-MAIL NO LINK (ou e-mail não encontrado) -->
+  <form class="ask" id="askForm" novalidate>
+    <h1 class="hello">Seu presente está aqui!</h1>
+    <p class="lead">Para encontrar o seu presente, digite o <strong>e-mail que você usou na compra</strong>.</p>
+    <p class="msg" id="askMsg" role="alert"></p>
+    <label for="askEmail">Seu e-mail</label>
+    <input id="askEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="exemplo@gmail.com">
+    <button class="btn gift-btn" type="submit">Encontrar meu presente</button>
+  </form>
+
   <!-- ANTES DE ABRIR -->
   <div class="closed">
-    <h1 class="hello">Maria, você ganhou um presente!</h1>
+    <h1 class="hello" id="hello">Você ganhou um presente!</h1>
     <p class="lead">Como agradecimento pela sua compra, o curso <strong>Embalagens Premium na Prática</strong> é seu.</p>
     <div class="free">Você não precisa pagar nada</div>
   </div>
@@ -173,7 +208,7 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
   <!-- DEPOIS DE ABRIR -->
   <div class="done">
     <div class="check" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h1>Pronto, Maria! Seu presente já está liberado.</h1>
+    <h1 id="doneTitle">Pronto! Seu presente já está liberado.</h1>
   </div>
 
   <div class="gift" id="gift">
@@ -194,6 +229,7 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
       Abrir meu presente
     </button>
+    <p class="msg" id="openMsg" role="alert" style="margin-top:16px"></p>
     <p class="small">É só tocar no botão. O curso entra na sua conta na hora.</p>
     <span class="note">Nenhum preço aparece acima desta linha. O nome dela vem do link do Voxuy; se faltar, o título vira "Você ganhou um presente!".</span>
   </div>
@@ -201,9 +237,9 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
   <div class="done">
     <div class="where">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2D2D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
-      <div>O curso já aparece na sua <b>área de membros</b> e é seu <b>para sempre</b>. Pode assistir quando quiser.</div>
+      <div id="whereText">O curso já aparece na sua <b>área de membros</b> e é seu <b>para sempre</b>. Pode assistir quando quiser.</div>
     </div>
-    <a class="link" href="#ir-curso" data-go>Ir para o meu curso</a>
+    <a class="link goCurso" href="https://membros.handify.com.br/login">Ir para o meu curso</a>
     <div class="more">
       <p>Seu presente tem mais uma parte</p>
       <button class="down" id="downBtn" aria-label="Ver a parte 2 do presente"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
@@ -277,11 +313,10 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
       <p>Seu curso de presente continua garantido de qualquer jeito.</p>
     </div>
 
-    <a class="btn buy" href="https://checkout.payt.com.br/7803b20e24ad3c01b765f982bc81b365?utm_source=whatsapp&amp;utm_medium=posvenda&amp;utm_campaign=handify&amp;utm_content=presente" target="_blank" rel="noopener" id="buyBtn">Quero a Handify Completa</a>
-    <span class="note">Este botão já abre o checkout real da Payt. Na página de verdade, o e-mail dela vai junto no link para chegar preenchido.</span>
-    <div class="toast" id="toast"></div>
+    <a class="btn buy" href="https://checkout.payt.com.br/7803b20e24ad3c01b765f982bc81b365?utm_source=whatsapp&amp;utm_medium=posvenda&amp;utm_campaign=handify&amp;utm_content=presente" id="buyBtn">Quero a Handify Completa</a>
+    <span class="note">Este botão abre o checkout real da Payt.</span>
     <div class="safe"><span>Pix ou cartão</span><span>Pagamento seguro</span><span>7 dias para desistir</span></div>
-    <div class="after"><a class="link" href="#ir-curso" data-go>Não, obrigada. Quero só o meu presente →</a></div>
+    <div class="after"><a class="link goCurso" href="https://membros.handify.com.br/login">Não, obrigada. Quero só o meu presente →</a></div>
   </div>
 </section>
 </main>
@@ -315,27 +350,111 @@ document.getElementById('deps').innerHTML=deps.map(([f,q,n])=>
 
 document.getElementById('tools').innerHTML=tools.map(([a,b])=>`<li>${tick}<span><b>${a}:</b> ${b}</span></li>`).join('');
 
-const body=document.body,gift=document.getElementById('gift');
-const voltouNote=document.querySelector('.voltou-only');
-function setState(st,scroll){
-  body.classList.remove('st-fechado','st-aberto','st-voltou');
-  body.classList.add('st-'+st);
-  gift.classList.toggle('open',st!=='fechado');
-  voltouNote.hidden=st!=='voltou';
-  document.querySelectorAll('.rev [data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===st));
-  document.getElementById('toast').style.display='none';
-  if(scroll)document.getElementById('top').scrollIntoView();
+// ── Ligação com o banco ─────────────────────────────────────────────────
+// Funções presente_ver / presente_abrir / presente_clicou_oferta (Supabase da
+// área de membros). A chave abaixo é a publicável: só alcança essas funções.
+const API='https://fjcdcvywdiagzovqqcpc.supabase.co/rest/v1/rpc/';
+const KEY='sb_publishable_XxBzSsGWylkDhLlx8H2EvA_QyLYhlGO';
+const MEMBROS='https://membros.handify.com.br';
+
+const $=id=>document.getElementById(id);
+const body=document.body,gift=$('gift'),openBtn=$('openBtn');
+const params=new URLSearchParams(location.search);
+const demo=params.has('demo');
+let email='',oferta=false;
+
+function rpc(fn,p_email){
+  return fetch(API+fn,{method:'POST',keepalive:true,
+    headers:{apikey:KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_email})})
+  .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:r.json()});
 }
-document.querySelectorAll('.rev [data-st]').forEach(b=>b.addEventListener('click',()=>setState(b.dataset.st,true)));
-document.getElementById('openBtn').addEventListener('click',()=>setState('aberto'));
-document.getElementById('downBtn').addEventListener('click',()=>document.getElementById('parte2').scrollIntoView());
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
-  const t=document.getElementById('toast');
-  if(a.closest('.offer')){t.textContent='Na página real, este link leva direto para o curso de presente na área de membros.';t.style.display='block'}
-  else{a.textContent='(na página real, abre o curso na área de membros)'}
-}));
-const nb=document.getElementById('notes');
-nb.addEventListener('click',()=>{const off=body.classList.toggle('nonotes');nb.setAttribute('aria-pressed',!off);nb.textContent='Notas: '+(off?'desligadas':'ligadas')});
+function guardar(e){try{sessionStorage.setItem('presente_email',e)}catch(_){}}
+function lembrar(){try{return sessionStorage.getItem('presente_email')||''}catch(_){return ''}}
+
+function setState(st,temOferta){
+  body.classList.remove('st-carregando','st-email','st-fechado','st-aberto','st-voltou');
+  body.classList.add('st-'+st);
+  gift.classList.toggle('open',st==='aberto'||st==='voltou');
+  if(temOferta!==undefined)body.classList.toggle('sem-oferta',!temOferta);
+  document.querySelectorAll('.rev [data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===st));
+  const vn=document.querySelector('.voltou-only');if(vn)vn.hidden=st!=='voltou';
+}
+function personalizar(nome){
+  const n=(nome||'').trim();
+  $('hello').textContent=n?`${n}, você ganhou um presente!`:'Você ganhou um presente!';
+  $('doneTitle').textContent=n?`Pronto, ${n}! Seu presente já está liberado.`:'Pronto! Seu presente já está liberado.';
+}
+function semConta(){
+  $('whereText').innerHTML='O curso já está guardado para você e é seu <b>para sempre</b>. Toque em <b>Ir para o meu curso</b> e crie sua senha usando <b>este mesmo e-mail</b>: o presente já vai estar lá, junto com a sua compra.';
+}
+function pedirEmail(msg){
+  $('askMsg').textContent=msg||'';
+  if(email)$('askEmail').value=email;
+  setState('email');
+}
+
+async function ver(e){
+  email=(e||'').trim().toLowerCase();
+  setState('carregando');
+  try{
+    const r=await rpc('presente_ver',email);
+    if(r&&r.status==='ok'){
+      guardar(email);
+      const href=MEMBROS+'/login/'+encodeURIComponent(email);
+      document.querySelectorAll('.goCurso').forEach(a=>a.href=href);
+      personalizar(r.nome);
+      if(r.tem_conta===false)semConta();
+      oferta=!!r.oferta;
+      setState(r.aberto?'aberto':'fechado',oferta);
+    }else if(r&&r.status==='email_invalido'){
+      pedirEmail('Esse e-mail parece incompleto. Confira e tente de novo.');
+    }else{
+      pedirEmail('Não encontramos uma compra com esse e-mail. Confira se é o mesmo e-mail que você usou na compra.');
+    }
+  }catch(_){
+    pedirEmail('Não conseguimos carregar agora. Confira sua internet e tente de novo.');
+  }
+}
+
+openBtn.addEventListener('click',async()=>{
+  if(demo){setState('aberto');return}
+  const rotulo=openBtn.innerHTML;
+  openBtn.disabled=true;openBtn.textContent='Abrindo seu presente…';$('openMsg').textContent='';
+  try{
+    const r=await rpc('presente_abrir',email);
+    if(r&&r.status==='ok'){
+      if(!r.tem_conta)semConta();
+      setState('aberto',oferta);
+    }else{
+      $('openMsg').textContent='Não encontramos sua compra agora. Tente de novo em alguns minutos.';
+    }
+  }catch(_){
+    $('openMsg').textContent='Não conseguimos abrir agora. Confira sua internet e toque de novo.';
+  }finally{openBtn.disabled=false;openBtn.innerHTML=rotulo}
+});
+
+$('askForm').addEventListener('submit',e=>{e.preventDefault();ver($('askEmail').value)});
+$('downBtn').addEventListener('click',()=>$('parte2').scrollIntoView());
+$('buyBtn').addEventListener('click',()=>{if(!demo&&email)rpc('presente_clicou_oferta',email).catch(()=>{})});
+
+if(demo){
+  // Modo de revisão: ?demo mostra a barra de simulação e as notas, sem banco.
+  body.classList.add('demo');personalizar('Maria');setState('fechado',true);
+  document.querySelectorAll('.rev [data-st]').forEach(b=>b.addEventListener('click',()=>{
+    const st=b.dataset.st;setState(st==='voltou'?'voltou':st,st!=='voltou');$('top').scrollIntoView();
+  }));
+  const nb=$('notes');
+  nb.addEventListener('click',()=>{const off=body.classList.toggle('nonotes');nb.setAttribute('aria-pressed',!off);nb.textContent='Notas: '+(off?'desligadas':'ligadas')});
+}else{
+  // O e-mail vem do link do Voxuy (?e=). Sai da barra de endereço para não ir
+  // junto se a pessoa compartilhar o link.
+  const doLink=params.get('e')||params.get('email')||'';
+  if(doLink){params.delete('e');params.delete('email');
+    try{history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:''))}catch(_){}}
+  const e=doLink||lembrar();
+  if(e)ver(e);else pedirEmail('');
+}
 }
 </script>
 </body>
