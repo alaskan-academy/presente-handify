@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página do Presente</title>
+<meta name="claude:search" content="Rascunho de uma página de presente para compradoras de uma plataforma de cursos de artesanato. A pessoa abre o presente com um botão, vê a confirmação de que o curso foi liberado e, mais abaixo, uma oferta opcional do plano anual com desconto. Layout de celular, letras grandes, fotos dos cursos e notas de rascunho em amarelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora, calma, de amiga — nada de pressa nem letra miúda.
+   IDEA: um presente embrulhado que ela desembrulha; a oferta é a "parte 2" do mesmo embrulho.
+   PICTURE: a foto do curso amarrada com fita amarela da marca; ao abrir, a fita sai e entra o selo verde.
+   COLOUR and TYPE: branco e off-white da Handify, verde para o presente, azul para a oferta; Montserrat grande.
+   LAYOUT: uma coluna de celular, blocos separados por faixas de cor; oferta em fundo próprio. */
+:root{color-scheme:light;
+  --blue:#6699F3;--green:#72CF92;--yellow:#FEC649;--black:#0F0F0F;--ink:#2D2D2D;--off:#F5F5F0;
+  --muted:#5b5b5b;--line:rgba(0,0,0,.09)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 'Montserrat',Arial,Helvetica,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+.stripe{display:flex;height:6px}.stripe i{flex:1}
+.stripe i:nth-child(1){background:var(--blue)}.stripe i:nth-child(2){background:var(--green)}.stripe i:nth-child(3){background:var(--yellow)}
+
+/* barra do rascunho (não faz parte da página real) */
+.rev{background:var(--black);color:#fff;font-size:14px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center}
+.rev b{font-weight:600}
+.rev .seg{display:flex;flex-wrap:wrap;gap:6px}
+.rev button{font:inherit;font-size:13px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.rev button[aria-pressed=true]{background:#fff;color:var(--black);border-color:#fff}
+.note{display:block;background:#FFF6DB;border:1px dashed #d9a520;color:#5a4300;font-size:14px;line-height:1.5;border-radius:10px;padding:10px 14px;margin:14px 0}
+.note::before{content:"Nota do rascunho · ";font-weight:700}
+body.nonotes .note{display:none}
+
+header{padding:18px 0 6px}
+header img{width:170px;height:56px;object-fit:cover;margin:0 auto}
+
+/* PARTE 1 */
+.hero{padding:18px 0 36px;text-align:center}
+.hello{font-size:clamp(30px,8vw,42px);line-height:1.12;font-weight:900;color:var(--black);margin:6px 0 12px;text-wrap:balance}
+.lead{font-size:19px;margin:0 auto 22px;max-width:30em}
+.lead strong{color:var(--black)}
+.free{display:inline-block;background:#E3F6EA;color:#1d5c34;font-weight:700;border-radius:999px;padding:8px 18px;font-size:18px;margin-bottom:22px}
+
+.gift{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.16);margin:0 auto 26px;aspect-ratio:16/10;background:var(--off)}
+.gift img{width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+.gift .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;text-align:left;font-weight:700;font-size:18px;line-height:1.3}
+.gift .cap small{display:block;font-weight:500;font-size:14px;opacity:.9}
+.rib{position:absolute;background:var(--yellow);box-shadow:0 0 0 1px rgba(0,0,0,.06);transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .5s}
+.rib.v{top:0;bottom:0;left:calc(50% - 22px);width:44px}
+.rib.h{left:0;right:0;top:calc(42% - 22px);height:44px}
+.bow{position:absolute;left:50%;top:42%;width:120px;height:80px;transform:translate(-50%,-50%);transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .5s}
+.seal{position:absolute;top:14px;right:14px;background:var(--green);color:var(--black);font-weight:700;font-size:15px;border-radius:999px;padding:8px 14px 8px 10px;display:flex;gap:6px;align-items:center;transform:scale(.4);opacity:0;transition:transform .45s .45s cubic-bezier(.3,1.6,.5,1),opacity .3s .45s}
+.open .rib.v{transform:translateY(-110%)}
+.open .rib.h{transform:translateX(110%)}
+.open .bow{transform:translate(-50%,-260%) rotate(-25deg);opacity:0}
+.open .seal{transform:none;opacity:1}
+.gift .cap{opacity:0;transition:opacity .4s .5s}.open .cap{opacity:1}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:14px;font:inherit;font-size:21px;font-weight:700;cursor:pointer;text-decoration:none;padding:14px 18px;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.link:focus-visible,.rev button:focus-visible,.down:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+.btn.gift-btn{background:var(--green);color:var(--black);box-shadow:0 6px 0 #4fae70}
+.btn.buy{background:var(--blue);color:#fff;box-shadow:0 6px 0 #4a7fd8}
+.small{font-size:15px;color:var(--muted);margin-top:14px}
+
+/* depois de abrir */
+.done{display:none}
+.st-aberto .done,.st-voltou .done{display:block}
+.st-aberto .closed,.st-voltou .closed{display:none}
+.check{width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:0 auto 12px}
+.done h1{font-size:clamp(28px,7.4vw,38px);line-height:1.15;font-weight:900;color:var(--black);margin:0 0 10px;text-wrap:balance}
+.where{background:var(--off);border-radius:14px;padding:16px 18px;text-align:left;display:flex;gap:14px;align-items:flex-start;margin:20px 0 4px;font-size:17px}
+.where svg{flex:none;margin-top:3px}
+.link{display:inline-block;color:var(--black);font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:4px;padding:10px 4px;min-height:44px}
+.more{margin-top:34px}
+.more p{font-weight:800;font-size:22px;color:var(--black);margin:0 0 6px}
+.down{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--yellow);border:0;cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+
+/* PARTE 2 */
+.offer{display:none;background:var(--off);padding:0 0 40px}
+.st-aberto .offer{display:block}
+.st-voltou .more{display:none}
+.part{display:inline-flex;gap:8px;align-items:center;background:var(--black);color:#fff;font-weight:700;font-size:16px;border-radius:999px;padding:8px 16px 8px 12px;margin:34px 0 14px}
+.offer h2{font-size:clamp(28px,7.4vw,38px);line-height:1.15;font-weight:900;color:var(--black);margin:0 0 12px;text-wrap:balance}
+.offer h2 span{color:#2f63c6}
+.intro{font-size:19px;margin:0 0 26px}
+.box{background:#fff;border-radius:18px;padding:22px 18px;margin:0 0 18px;box-shadow:0 1px 3px rgba(0,0,0,.08);border:1px solid var(--line)}
+.box h3{display:flex;gap:12px;align-items:center;font-size:22px;line-height:1.25;color:var(--black);margin:0 0 6px}
+.ico{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
+.box>p{margin:0 0 14px;font-size:17px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.c{position:relative;border-radius:12px;overflow:hidden;background:var(--off)}
+.c img{aspect-ratio:16/10;width:100%;object-fit:cover}
+.c span{display:block;font-size:14.5px;font-weight:600;line-height:1.3;padding:8px 10px 10px;color:var(--black)}
+.c.mine::after{content:"Já é seu";position:absolute;top:8px;left:8px;background:var(--green);color:var(--black);font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px}
+.plus{list-style:none;margin:0;padding:0}
+.plus li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:17px}
+.plus li:first-child{border-top:0}
+.plus svg{flex:none;margin-top:4px}
+.plus b{color:var(--black)}
+
+.proof{text-align:center;padding:8px 0 10px}
+.proof strong{display:block;font-size:clamp(34px,9vw,44px);font-weight:900;color:var(--black);line-height:1.1}
+.proof span{font-size:17px}
+
+.price{background:#fff;border:3px solid var(--blue);border-radius:20px;padding:24px 20px;margin:22px 0 18px;text-align:center}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:17px;padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+.row s{white-space:nowrap;color:var(--muted)}
+.now{margin:18px 0 4px;font-size:18px;font-weight:700;color:var(--black)}
+.big{font-size:clamp(46px,13vw,60px);font-weight:900;color:var(--black);line-height:1;white-space:nowrap}
+.big small{font-size:.42em;font-weight:700}
+.inst{font-size:17px;color:var(--muted);margin:6px 0 0}
+.keep{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#E3F6EA;color:#1d4a2c;border-radius:12px;padding:14px;margin:18px 0 0;font-size:16.5px;font-weight:600}
+.keep svg{flex:none;margin-top:2px}
+.why{background:#fff;border-left:6px solid var(--yellow);border-radius:12px;padding:18px;margin:0 0 22px;font-size:17px}
+.why>b{display:block;font-size:19px;color:var(--black);margin-bottom:4px}
+.why p{margin:0 0 8px}.why p:last-child{margin:0;font-weight:700;color:var(--black)}
+.after{text-align:center;margin-top:14px}
+.safe{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:15px;color:var(--muted);margin-top:16px}
+.toast{display:none;background:var(--black);color:#fff;border-radius:12px;padding:14px 16px;font-size:16px;margin-top:14px;text-align:center}
+footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="st-fechado">
+
+<div class="rev" role="region" aria-label="Controles do rascunho">
+  <b>Rascunho · simular:</b>
+  <div class="seg">
+    <button data-st="fechado" aria-pressed="true">1ª visita</button>
+    <button data-st="aberto" aria-pressed="false">Depois de abrir</button>
+    <button data-st="voltou" aria-pressed="false">Voltou outro dia</button>
+  </div>
+  <button id="notes" aria-pressed="true">Notas: ligadas</button>
+</div>
+
+<div class="stripe"><i></i><i></i><i></i></div>
+<header class="wrap"><img src="img/logo.png" alt="Handify"></header>
+
+<main>
+<section class="hero wrap" id="top">
+
+  <!-- ANTES DE ABRIR -->
+  <div class="closed">
+    <h1 class="hello">Maria, você ganhou um presente!</h1>
+    <p class="lead">Como agradecimento pela sua compra, o curso <strong>Embalagens Premium na Prática</strong> é seu.</p>
+    <div class="free">Você não precisa pagar nada</div>
+  </div>
+
+  <!-- DEPOIS DE ABRIR -->
+  <div class="done">
+    <div class="check" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Pronto, Maria! Seu presente já está liberado.</h1>
+  </div>
+
+  <div class="gift" id="gift">
+    <img src="img/embalagens.webp" alt="Professora embrulhando uma cesta de presente com fita dourada">
+    <div class="cap">Embalagens Premium na Prática<small>Curso completo com certificado</small></div>
+    <div class="rib v"></div><div class="rib h"></div>
+    <svg class="bow" viewBox="0 0 120 80" aria-hidden="true">
+      <path d="M60 40C40 8 8 10 10 30s30 22 50 10z" fill="#FEC649" stroke="#e0a92a" stroke-width="2"/>
+      <path d="M60 40c20-32 52-30 50-10s-30 22-50 10z" fill="#FEC649" stroke="#e0a92a" stroke-width="2"/>
+      <path d="M56 42l-14 34 10-4 6 8 4-36z" fill="#f2b830"/><path d="M64 42l14 34-10-4-6 8-4-36z" fill="#f2b830"/>
+      <circle cx="60" cy="40" r="11" fill="#f2b830" stroke="#e0a92a" stroke-width="2"/>
+    </svg>
+    <div class="seal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Liberado</div>
+  </div>
+
+  <div class="closed">
+    <button class="btn gift-btn" id="openBtn">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
+      Abrir meu presente
+    </button>
+    <p class="small">É só tocar no botão. O curso entra na sua conta na hora.</p>
+    <span class="note">Nenhum preço aparece acima desta linha. O nome dela vem do link do Voxuy; se faltar, o título vira "Você ganhou um presente!".</span>
+  </div>
+
+  <div class="done">
+    <div class="where">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2D2D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+      <div>O curso já aparece na sua <b>área de membros</b> e é seu <b>para sempre</b>. Pode assistir quando quiser.</div>
+    </div>
+    <a class="link" href="#ir-curso" data-go>Ir para o meu curso</a>
+    <div class="more">
+      <p>Seu presente tem mais uma parte</p>
+      <button class="down" id="downBtn" aria-label="Ver a parte 2 do presente"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+    </div>
+    <span class="note voltou-only" hidden>Quem volta ao link depois de ~1 hora vê só esta parte, sem oferta. Assim o "aparece uma única vez" é verdade.</span>
+  </div>
+</section>
+
+<!-- PARTE 2 -->
+<section class="offer" id="parte2">
+  <div class="stripe"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="part"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FEC649" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg>Parte 2 do seu presente</div>
+    <h2>Um desconto exclusivo para ter a <span>Handify Completa</span> por 1 ano</h2>
+    <p class="intro">Com a Handify Completa, você abre <b>tudo</b> o que a Handify tem, e não só o curso que comprou. Veja o que entra:</p>
+
+    <div class="box">
+      <h3><span class="ico" style="background:#E5EEFD"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2f63c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z" fill="#2f63c6"/><path d="M8 21h8"/></svg></span>Todos os cursos da Handify</h3>
+      <p>10 cursos completos, com certificado:</p>
+      <div class="grid" id="grid"></div>
+      <ul class="plus">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f63c6" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span><b>13 livros digitais</b> com receitas, aromas, plantas medicinais, pomadas e ideias para o Natal</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f63c6" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span><b>Todo curso novo que lançarmos</b> entra para você, sem pagar nada a mais</span></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3><span class="ico" style="background:#E3F6EA"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d5c34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>Ferramentas para o seu negócio</h3>
+      <p>Para você vender com organização, sem caderninho perdido:</p>
+      <ul class="plus" id="tools"></ul>
+    </div>
+
+    <div class="box">
+      <h3><span class="ico" style="background:#FFF3D6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8a6100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg></span>Fornecedores de confiança</h3>
+      <p style="margin:0">46 lojas escolhidas a dedo, para você saber onde comprar cada material sem cair em furada.</p>
+    </div>
+
+    <div class="box">
+      <h3><span class="ico" style="background:#E5EEFD"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2f63c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>Comunidade com a professora</h3>
+      <p style="margin:0">Tire suas dúvidas, mostre suas peças e aprenda junto com outras artesãs.</p>
+    </div>
+
+    <div class="proof"><strong>Mais de 8 mil</strong><span>alunas já aprendem com a Handify</span></div>
+    <span class="note">Aqui entram 2 ou 3 depoimentos reais de alunas do Completo (print de WhatsApp com foto da peça funciona muito bem com esse público).</span>
+
+    <div class="price">
+      <div class="row"><span>Comprando cada curso e livro separado</span><s>R$ 788</s></div>
+      <div class="row"><span>Handify Completa, 1 ano de acesso</span><s>R$ 297</s></div>
+      <p class="now">Só nesta página, para você:</p>
+      <div class="big"><small>R$</small> 197</div>
+      <p class="inst">ou parcelado em até 12x no cartão</p>
+      <span class="note">R$ 197 é um preço de exemplo. R$ 788 é a soma real dos preços avulsos cadastrados hoje; R$ 297 é o anual atual.</span>
+      <div class="keep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4a2c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O que você já comprou continua seu para sempre, com ou sem o plano.</span></div>
+    </div>
+
+    <div class="why">
+      <b>Por que só agora?</b>
+      <p>Esta condição é um agradecimento pela sua compra. Por isso ela aparece <b>uma única vez, nesta página</b>. Se você sair, ela não volta.</p>
+      <p>Seu curso de presente continua garantido de qualquer jeito.</p>
+    </div>
+
+    <a class="btn buy" href="#checkout" id="buyBtn">Quero a Handify Completa</a>
+    <div class="toast" id="toast">Na página real, este botão abre o checkout da Payt com o e-mail dela já preenchido.</div>
+    <div class="safe"><span>Pix ou cartão</span><span>Pagamento seguro</span><span>7 dias para desistir</span></div>
+    <div class="after"><a class="link" href="#ir-curso" data-go>Não, obrigada. Quero só o meu presente →</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">Handify™ · Um espaço feito para aprender e criar.</footer>
+
+<script>
+{
+const courses=[
+ ['lembrancinha','Velas de lembrancinha'],['saponaria','Sabonetes artesanais'],['velaroma','Velas aromáticas'],
+ ['buque','Buquê de velas'],['flores','Flores de alto padrão'],['caixas','Caixas florais'],
+ ['baloes','Decoração de balões'],['embalagens','Embalagens premium',1],['vendas','Vendas no artesanato'],
+ ['primeira-venda','Primeira venda em 7 dias']];
+document.getElementById('grid').innerHTML=courses.map(([f,n,m])=>
+ `<div class="c${m?' mine':''}"><img src="img/${f}.webp" alt="" loading="lazy"><span>${n}</span></div>`).join('');
+
+const tools=[
+ ['Suas receitas guardadas','com o custo e o preço de venda já calculados'],
+ ['Catálogo com a sua marca','pronto para mandar no WhatsApp das clientes'],
+ ['Controle de pedidos','quem pediu, para quando e quanto falta receber'],
+ ['Estoque de materiais','avisa o que está acabando'],
+ ['Calendário do artesanato','a data certa de começar a produzir para o Natal, o Dia das Mães e a Páscoa']];
+const tick='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d5c34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+document.getElementById('tools').innerHTML=tools.map(([a,b])=>`<li>${tick}<span><b>${a}:</b> ${b}</span></li>`).join('');
+
+const body=document.body,gift=document.getElementById('gift');
+const voltouNote=document.querySelector('.voltou-only');
+function setState(st,scroll){
+  body.classList.remove('st-fechado','st-aberto','st-voltou');
+  body.classList.add('st-'+st);
+  gift.classList.toggle('open',st!=='fechado');
+  voltouNote.hidden=st!=='voltou';
+  document.querySelectorAll('.rev [data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===st));
+  document.getElementById('toast').style.display='none';
+  if(scroll)document.getElementById('top').scrollIntoView();
+}
+document.querySelectorAll('.rev [data-st]').forEach(b=>b.addEventListener('click',()=>setState(b.dataset.st,true)));
+document.getElementById('openBtn').addEventListener('click',()=>setState('aberto'));
+document.getElementById('downBtn').addEventListener('click',()=>document.getElementById('parte2').scrollIntoView());
+document.getElementById('buyBtn').addEventListener('click',e=>{e.preventDefault();document.getElementById('toast').style.display='block'});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+  const t=document.getElementById('toast');
+  if(a.closest('.offer')){t.textContent='Na página real, este link leva direto para o curso de presente na área de membros.';t.style.display='block'}
+  else{a.textContent='(na página real, abre o curso na área de membros)'}
+}));
+const nb=document.getElementById('notes');
+nb.addEventListener('click',()=>{const off=body.classList.toggle('nonotes');nb.setAttribute('aria-pressed',!off);nb.textContent='Notas: '+(off?'desligadas':'ligadas')});
+}
+</script>
+</body>
+</html>
