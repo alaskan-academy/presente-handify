@@ -28,17 +28,6 @@ img{display:block;max-width:100%}
 .stripe{display:flex;height:6px}.stripe i{flex:1}
 .stripe i:nth-child(1){background:var(--blue)}.stripe i:nth-child(2){background:var(--green)}.stripe i:nth-child(3){background:var(--yellow)}
 
-/* barra do rascunho (não faz parte da página real) */
-.rev{background:var(--black);color:#fff;font-size:14px;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center}
-.rev b{font-weight:600}
-.rev .seg{display:flex;flex-wrap:wrap;gap:6px}
-.rev button{font:inherit;font-size:13px;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
-.rev button[aria-pressed=true]{background:#fff;color:var(--black);border-color:#fff}
-.note{display:block;background:#FFF6DB;border:1px dashed #d9a520;color:#5a4300;font-size:14px;line-height:1.5;border-radius:10px;padding:10px 14px;margin:14px 0}
-.note::before{content:"Nota do rascunho · ";font-weight:700}
-body.nonotes .note{display:none}
-/* página real: barra e notas só aparecem com ?demo */
-body:not(.demo) .rev,body:not(.demo) .note{display:none}
 
 /* carregando / pedir e-mail */
 .loading,.ask{display:none}
@@ -84,15 +73,15 @@ header img{width:170px;height:56px;object-fit:cover;margin:0 auto}
 
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:14px;font:inherit;font-size:21px;font-weight:700;cursor:pointer;text-decoration:none;padding:14px 18px;transition:transform .15s,box-shadow .2s}
 .btn:active{transform:scale(.98)}
-.btn:focus-visible,.link:focus-visible,.rev button:focus-visible,.down:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+.btn:focus-visible,.link:focus-visible,.down:focus-visible{outline:3px solid var(--black);outline-offset:3px}
 .btn.gift-btn{background:var(--green);color:var(--black);box-shadow:0 6px 0 #4fae70}
 .btn.buy{background:var(--blue);color:#fff;box-shadow:0 6px 0 #4a7fd8}
 .small{font-size:15px;color:var(--muted);margin-top:14px}
 
 /* depois de abrir */
 .done{display:none}
-.st-aberto .done,.st-voltou .done{display:block}
-.st-aberto .closed,.st-voltou .closed{display:none}
+.st-aberto .done{display:block}
+.st-aberto .closed{display:none}
 .check{width:64px;height:64px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:0 auto 12px}
 .done h1{font-size:clamp(28px,7.4vw,38px);line-height:1.15;font-weight:900;color:var(--black);margin:0 0 10px;text-wrap:balance}
 .where{background:var(--off);border-radius:14px;padding:16px 18px;text-align:left;display:flex;gap:14px;align-items:flex-start;margin:20px 0 4px;font-size:17px}
@@ -106,7 +95,6 @@ header img{width:170px;height:56px;object-fit:cover;margin:0 auto}
 /* PARTE 2 */
 .offer{display:none;background:var(--off);padding:0 0 40px}
 .st-aberto .offer{display:block}
-.st-voltou .more{display:none}
 .part{display:inline-flex;gap:8px;align-items:center;background:var(--black);color:#fff;font-weight:700;font-size:16px;border-radius:999px;padding:8px 16px 8px 12px;margin:34px 0 14px}
 .offer h2{font-size:clamp(28px,7.4vw,38px);line-height:1.15;font-weight:900;color:var(--black);margin:0 0 12px;text-wrap:balance}
 .offer h2 span{color:#2f63c6}
@@ -169,16 +157,6 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
 </head>
 <body class="st-carregando">
 
-<div class="rev" role="region" aria-label="Controles do rascunho">
-  <b>Rascunho · simular:</b>
-  <div class="seg">
-    <button data-st="fechado" aria-pressed="true">1ª visita</button>
-    <button data-st="aberto" aria-pressed="false">Depois de abrir</button>
-    <button data-st="voltou" aria-pressed="false">Voltou outro dia</button>
-  </div>
-  <button id="notes" aria-pressed="true">Notas: ligadas</button>
-</div>
-
 <div class="stripe"><i></i><i></i><i></i></div>
 <header class="wrap"><img src="img/logo.png" alt="Handify"></header>
 
@@ -231,7 +209,6 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
     </button>
     <p class="msg" id="openMsg" role="alert" style="margin-top:16px"></p>
     <p class="small">É só tocar no botão. O curso entra na sua conta na hora.</p>
-    <span class="note">Nenhum preço aparece acima desta linha. O nome dela vem do link do Voxuy; se faltar, o título vira "Você ganhou um presente!".</span>
   </div>
 
   <div class="done">
@@ -244,7 +221,6 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
       <p>Seu presente tem mais uma parte</p>
       <button class="down" id="downBtn" aria-label="Ver a parte 2 do presente"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
     </div>
-    <span class="note voltou-only" hidden>Quem volta ao link depois de ~1 hora vê só esta parte, sem oferta. Assim o "aparece uma única vez" é verdade.</span>
   </div>
 </section>
 
@@ -288,7 +264,6 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
       <h3>O que as alunas contam na comunidade</h3>
       <p>Mensagens e fotos postadas pelas próprias alunas</p>
       <div id="deps"></div>
-      <span class="note">Textos tirados da comunidade, só com correção leve de digitação. Antes de colocar no ar, vale pedir a autorização de cada aluna por WhatsApp. As fotos foram reduzidas e tiveram os dados de localização apagados.</span>
     </div>
 
     <div class="price">
@@ -302,7 +277,6 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
         <div class="big"><span class="x">12x de</span><span class="v"><small>R$</small>25,55</span></div>
         <p class="inst">ou <b>R$ 247 à vista</b></p>
         <p class="day"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d5c34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Menos de R$ 1 por dia para ter tudo isso</p>
-        <span class="note">R$ 788 é a soma real dos preços avulsos cadastrados hoje; R$ 297 é o anual normal. Economia = R$ 788 − R$ 247. "Menos de R$ 1 por dia" vale à vista (R$ 0,68) e parcelado (R$ 0,84).</span>
       <div class="keep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d4a2c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>O que você já comprou continua seu para sempre, com ou sem o plano.</span></div>
       </div>
     </div>
@@ -314,7 +288,6 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
     </div>
 
     <a class="btn buy" href="https://checkout.payt.com.br/7803b20e24ad3c01b765f982bc81b365?utm_source=whatsapp&amp;utm_medium=posvenda&amp;utm_campaign=handify&amp;utm_content=presente" id="buyBtn">Quero a Handify Completa</a>
-    <span class="note">Este botão abre o checkout real da Payt.</span>
     <div class="safe"><span>Pix ou cartão</span><span>Pagamento seguro</span><span>7 dias para desistir</span></div>
     <div class="after"><a class="link goCurso" href="https://membros.handify.com.br/login">Não, obrigada. Quero só o meu presente →</a></div>
   </div>
@@ -360,7 +333,6 @@ const MEMBROS='https://membros.handify.com.br';
 const $=id=>document.getElementById(id);
 const body=document.body,gift=$('gift'),openBtn=$('openBtn');
 const params=new URLSearchParams(location.search);
-const demo=params.has('demo');
 let email='',oferta=false;
 
 function rpc(fn,p_email){
@@ -373,12 +345,10 @@ function guardar(e){try{sessionStorage.setItem('presente_email',e)}catch(_){}}
 function lembrar(){try{return sessionStorage.getItem('presente_email')||''}catch(_){return ''}}
 
 function setState(st,temOferta){
-  body.classList.remove('st-carregando','st-email','st-fechado','st-aberto','st-voltou');
+  body.classList.remove('st-carregando','st-email','st-fechado','st-aberto');
   body.classList.add('st-'+st);
-  gift.classList.toggle('open',st==='aberto'||st==='voltou');
+  gift.classList.toggle('open',st==='aberto');
   if(temOferta!==undefined)body.classList.toggle('sem-oferta',!temOferta);
-  document.querySelectorAll('.rev [data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===st));
-  const vn=document.querySelector('.voltou-only');if(vn)vn.hidden=st!=='voltou';
 }
 function personalizar(nome){
   const n=(nome||'').trim();
@@ -418,7 +388,6 @@ async function ver(e){
 }
 
 openBtn.addEventListener('click',async()=>{
-  if(demo){setState('aberto');return}
   const rotulo=openBtn.innerHTML;
   openBtn.disabled=true;openBtn.textContent='Abrindo seu presente…';$('openMsg').textContent='';
   try{
@@ -436,17 +405,8 @@ openBtn.addEventListener('click',async()=>{
 
 $('askForm').addEventListener('submit',e=>{e.preventDefault();ver($('askEmail').value)});
 $('downBtn').addEventListener('click',()=>$('parte2').scrollIntoView());
-$('buyBtn').addEventListener('click',()=>{if(!demo&&email)rpc('presente_clicou_oferta',email).catch(()=>{})});
+$('buyBtn').addEventListener('click',()=>{if(email)rpc('presente_clicou_oferta',email).catch(()=>{})});
 
-if(demo){
-  // Modo de revisão: ?demo mostra a barra de simulação e as notas, sem banco.
-  body.classList.add('demo');personalizar('Maria');setState('fechado',true);
-  document.querySelectorAll('.rev [data-st]').forEach(b=>b.addEventListener('click',()=>{
-    const st=b.dataset.st;setState(st==='voltou'?'voltou':st,st!=='voltou');$('top').scrollIntoView();
-  }));
-  const nb=$('notes');
-  nb.addEventListener('click',()=>{const off=body.classList.toggle('nonotes');nb.setAttribute('aria-pressed',!off);nb.textContent='Notas: '+(off?'desligadas':'ligadas')});
-}else{
   // O e-mail vem do link do Voxuy (?e=). Sai da barra de endereço para não ir
   // junto se a pessoa compartilhar o link.
   const doLink=params.get('e')||params.get('email')||'';
@@ -454,7 +414,6 @@ if(demo){
     try{history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:''))}catch(_){}}
   const e=doLink||lembrar();
   if(e)ver(e);else pedirEmail('');
-}
 }
 </script>
 </body>
