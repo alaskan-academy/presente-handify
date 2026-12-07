@@ -287,7 +287,7 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
       <p>Seu curso de presente continua garantido de qualquer jeito.</p>
     </div>
 
-    <a class="btn buy" href="https://checkout.payt.com.br/7803b20e24ad3c01b765f982bc81b365?utm_source=whatsapp&amp;utm_medium=posvenda&amp;utm_campaign=handify&amp;utm_content=presente" id="buyBtn">Quero a Handify Completa</a>
+    <a class="btn buy" href="https://checkout.payt.com.br/7803b20e24ad3c01b765f982bc81b365?utm_source=whatsapp&amp;utm_medium=posvenda&amp;utm_campaign=handify&amp;utm_content=presente&amp;split=12" id="buyBtn">Quero a Handify Completa</a>
     <div class="safe"><span>Pix ou cartão</span><span>Pagamento seguro</span><span>7 dias para desistir</span></div>
     <div class="after"><a class="link goCurso" href="https://membros.handify.com.br/login">Não, obrigada. Quero só o meu presente →</a></div>
   </div>
@@ -373,6 +373,8 @@ async function ver(e){
       guardar(email);
       const href=MEMBROS+'/login/'+encodeURIComponent(email);
       document.querySelectorAll('.goCurso').forEach(a=>a.href=href);
+      // Payt preenche o e-mail pela URL (help.payt.com.br/article/61).
+      const buy=new URL($('buyBtn').href);buy.searchParams.set('email',email);$('buyBtn').href=buy.toString();
       personalizar(r.nome);
       if(r.tem_conta===false)semConta();
       oferta=!!r.oferta;
