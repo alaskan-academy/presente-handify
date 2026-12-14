@@ -411,7 +411,8 @@ $('buyBtn').addEventListener('click',()=>{if(email)rpc('presente_clicou_oferta',
 
   // O e-mail vem do link do Voxuy (?e=). Sai da barra de endereço para não ir
   // junto se a pessoa compartilhar o link.
-  const doLink=params.get('e')||params.get('email')||'';
+  // E-mail não tem espaço: um "+" sem codificar (ana+loja@...) chega como espaço.
+  const doLink=(params.get('e')||params.get('email')||'').trim().replace(/ /g,'+');
   if(doLink){params.delete('e');params.delete('email');
     try{history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:''))}catch(_){}}
   const e=doLink||lembrar();
